@@ -11,10 +11,22 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.webkit.ProxyConfig;
+import androidx.webkit.ProxyController;
+import androidx.webkit.WebViewFeature;
+
 public class MainActivity extends Activity {
 
     private static final String TESTSEITE = "https://example.com";
     private static final String ZIEL      = "https://www.instagram.com";
+
+    // ====================================================================
+    // PROXY: Host:Port deines Proxy-Servers.
+    // Leer lassen ("") = kein Proxy, die App geht direkt ins Netz.
+    // Beispiel Laptop im selben WLAN: "192.168.178.56:8899"
+    // Spaeter ein VPS: "deine-vps-adresse:8899"
+    // ====================================================================
+    private static final String PROXY = "192.168.178.56:8899";
 
     private WebView webview;
     private TextView status;
@@ -58,5 +70,26 @@ public class MainActivity extends Activity {
         Button btnZiel = findViewById(R.id.btnZiel);
         btnTest.setOnClickListener(v -> webview.loadUrl(TESTSEITE));
         btnZiel.setOnClickListener(v -> webview.loadUrl(ZIEL));
+
+        proxyEinrichten();
+    }
+
+    private void proxyEinrichten() {
+        if (PROXY == null || PROXY.isEmpty()) {
+            status.setText("Kein Proxy gesetzt. Tippe oben auf einen Knopf.");
+            return;
+        }
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)) {
+            status.setText("Proxy wird von dieser WebView nicht unterstuetzt.");
+            return;
+        }
+        ProxyConfig config = new ProxyConfig.Builder()
+            .addProxyRule(PROXY)
+            .build();
+        ProxyController.getInstance().setProxyOverride(
+            config,
+            runnable -> runnable.run(),
+            () -> status.setText("Proxy aktiv (" + PROXY + "). Tippe oben auf einen Knopf.")
+        );
     }
 }
