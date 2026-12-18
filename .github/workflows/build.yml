@@ -23,10 +23,11 @@ jobs:
           gradle-version: '8.7'
 
       - name: Debug-APK bauen
+        working-directory: sperrtest
         run: gradle assembleDebug
 
       - name: APK hochladen
         uses: actions/upload-artifact@v4
         with:
           name: finstagram-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: sperrtest/app/build/outputs/apk/debug/app-debug.apk
