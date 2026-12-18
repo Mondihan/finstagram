@@ -3,14 +3,7 @@ plugins {
 }
 
 android {
-    // ====================================================================
-    // HIER steht der Paketname. Das ist das "andere Paket".
-    // Du kannst beide Zeilen auf einen beliebigen Namen aendern,
-    // z. B. "de.meinname.notiz" oder "com.example.wetter".
-    // Wenn du den Namen aenderst, aendere auch den Ordner
-    //   app/src/main/java/de/test/sperrtest/
-    // und die erste Zeile in MainActivity.java (package ...) passend mit.
-    // ====================================================================
+    // Paketname (das "andere Paket"): hier aenderbar
     namespace 'de.test.sperrtest'
     compileSdk 34
 
@@ -34,5 +27,7 @@ android {
 }
 
 dependencies {
+    // Diese Zeile loest den "Duplicate class kotlin..."-Konflikt:
+    implementation(platform('org.jetbrains.kotlin:kotlin-bom:1.8.22'))
     implementation 'androidx.appcompat:appcompat:1.7.0'
 }
