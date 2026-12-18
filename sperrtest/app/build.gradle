@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    // ====================================================================
+    // HIER steht der Paketname. Das ist das "andere Paket".
+    // Du kannst beide Zeilen auf einen beliebigen Namen aendern,
+    // z. B. "de.meinname.notiz" oder "com.example.wetter".
+    // Wenn du den Namen aenderst, aendere auch den Ordner
+    //   app/src/main/java/de/test/sperrtest/
+    // und die erste Zeile in MainActivity.java (package ...) passend mit.
+    // ====================================================================
+    namespace 'de.test.sperrtest'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'de.test.sperrtest'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}
