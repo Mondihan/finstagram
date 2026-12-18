@@ -4,34 +4,20 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- Zeile mit den beiden Test-Knoepfen -->
-    <LinearLayout
+    <Button
+        android:id="@+id/btnZiel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:text="Instagram neu laden" />
 
-        <Button
-            android:id="@+id/btnTest"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Testseite" />
-
-        <Button
-            android:id="@+id/btnZiel"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Instagram" />
-    </LinearLayout>
-
-    <!-- Statuszeile: zeigt, was gerade passiert oder welcher Fehler auftrat -->
     <TextView
         android:id="@+id/status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="8dp"
-        android:text="Bereit. Tippe oben auf einen Knopf." />
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:text="Startet..." />
 
     <WebView
         android:id="@+id/webview"
